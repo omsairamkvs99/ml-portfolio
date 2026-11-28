@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Selection Matrix | Vijay Sai Kilari</title>
+  <meta name="description" content="A decision matrix comparing eight pretrained models across NLP and generative AI, computer vision, and tabular data on size, accuracy, speed, explainability, integration, and cost.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a href="../../">&larr; Portfolio</a>
+      <nav aria-label="Sections">
+        <a href="#models">Models</a>
+        <a href="#bench">Benchmark</a>
+        <a href="#tradeoffs">Trade-offs</a>
+        <a href="#matrix">Decision Matrix</a>
+        <a href="#explain">Explainability</a>
+        <a href="#sources">Sources</a>
+      </nav>
+      <span class="tag">Artifact 06</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap grid">
+        <div>
+          <p class="label"><b>Artifact 06</b> Pretrained model selection</p>
+          <h1>Bigger is not always better.</h1>
+          <p class="lead">
+            A decision matrix for picking a pretrained model. It compares eight models from three domains
+            on size, accuracy, and speed, then adds explainability, integration effort, and cost,
+            because those usually decide what actually ships.
+          </p>
+          <div class="legend">
+            <span class="chip lang">NLP / Generative AI</span>
+            <span class="chip vis">Computer Vision</span>
+            <span class="chip tab">Tabular Data</span>
+          </div>
+          <div class="stats">
+            <div><strong>8</strong><span>pretrained models</span></div>
+            <div><strong>3</strong><span>domains</span></div>
+            <div><strong>6</strong><span>criteria scored</span></div>
+            <div><strong>6</strong><span>models timed on one CPU</span></div>
+          </div>
+        </div>
+        <figure class="tri-card" style="margin:0">
+          <svg id="tri" viewBox="0 0 520 460" role="img" aria-labelledby="triTitle triDesc">
+            <title id="triTitle">The size, accuracy, and speed triangle</title>
+            <desc id="triDesc">Each model sits closer to the corner of the criterion it scores best on. Small, fast models cluster near the size and speed edge, large language models sit near the accuracy corner.</desc>
+          </svg>
+          <figcaption class="cap">Each dot is placed by its size, accuracy, and speed scores (1 to 5). A model pulled toward one corner is strong there and gives up something on the other two. Hover a dot for details.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="models">
+      <div class="wrap">
+        <p class="label"><b>01</b> The candidates</p>
+        <div class="head">
+          <h2>Eight models, three domains</h2>
+          <p>Each card lists what I could verify from the original papers, model cards, and official documentation.
+            Accuracy is reported on the benchmark each model is usually judged by, so the numbers compare within a
+            domain, not across domains.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter by domain">
+          <button type="button" data-f="all" aria-pressed="true">All eight</button>
+          <button type="button" data-f="lang" aria-pressed="false">NLP / Generative AI</button>
+          <button type="button" data-f="vis" aria-pressed="false">Computer Vision</button>
+          <button type="button" data-f="tab" aria-pressed="false">Tabular Data</button>
+        </div>
+        <div class="specs" id="specs"></div>
+      </div>
+    </section>
+
+    <section id="bench">
+      <div class="wrap">
+        <p class="label"><b>02</b> Measured, not quoted</p>
+        <div class="head">
+          <h2>Same machine, same conditions</h2>
+          <p>Published speed numbers come from different hardware, so I timed the six open models myself on one
+            CPU with a single input each: one 224&times;224 image, one 128-token sentence, or one 28-feature table row.
+            The two hosted LLMs cannot be run locally, so their speed comes from Artificial Analysis.</p>
+        </div>
+        <div class="bench">
+          <div class="panel">
+            <h3>Latency per input</h3>
+            <div class="sub">Median of 50 runs, milliseconds, lower is faster</div>
+            <div id="latChart"></div>
+            <p class="axisnote" id="latNote"></p>
+          </div>
+          <div class="panel">
+            <h3>Footprint on disk</h3>
+            <div class="sub">Megabytes (32-bit weights or saved model file), lower is smaller</div>
+            <div id="sizeChart"></div>
+            <p class="axisnote">Tree model size depends on the number of trees and leaves. These are 500-tree models trained in the benchmark.</p>
+          </div>
+        </div>
+        <div class="api" id="apiCards"></div>
+      </div>
+    </section>
+
+    <section id="tradeoffs">
+      <div class="wrap">
+        <p class="label"><b>03</b> Where the trade-offs show up</p>
+        <div class="head">
+          <h2>Every domain has its own tension</h2>
+          <p>Within each domain the pattern repeats: a few points of accuracy cost a lot of size, time, or money.
+            Whether that is worth it depends on the task.</p>
+        </div>
+        <div class="trades" id="trades"></div>
+      </div>
+    </section>
+
+    <section id="matrix">
+      <div class="wrap">
+        <p class="label"><b>04</b> The decision matrix</p>
+        <div class="head">
+          <h2>Score, weight, rank</h2>
+          <p>Each model gets a 1 to 5 score on six criteria, where 5 is always the better end (smaller, more
+            accurate, faster, more explainable, easier, cheaper). Pick a scenario or drag the weights, and the
+            ranking updates. Hover any cell to see the evidence behind the score.</p>
+        </div>
+        <div class="controls">
+          <div>
+            <p class="label" style="margin-bottom:10px">Scenario presets</p>
+            <div class="presets" id="presets" role="group" aria-label="Scenario presets"></div>
+          </div>
+          <div>
+            <p class="label" style="margin-bottom:10px">Criteria weights (0 to 3)</p>
+            <div class="weights" id="weights"></div>
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="Matrix domain filter" id="mxFilter">
+          <button type="button" data-f="all" aria-pressed="true">Rank all</button>
+          <button type="button" data-f="lang" aria-pressed="false">NLP / Generative AI only</button>
+          <button type="button" data-f="vis" aria-pressed="false">Vision only</button>
+          <button type="button" data-f="tab" aria-pressed="false">Tabular only</button>
+        </div>
+        <div class="mx-wrap">
+          <table class="mx" id="mx">
+            <caption class="sr" style="position:absolute;left:-9999px">Weighted decision matrix of eight pretrained models</caption>
+            <thead><tr id="mxHead"></tr></thead>
+            <tbody id="mxBody"></tbody>
+          </table>
+        </div>
+        <div class="scale" aria-hidden="true">
+          Score:
+          <i style="background:var(--s1)"></i>1 weak
+          <i style="background:var(--s2)"></i>2
+          <i style="background:var(--s3)"></i>3
+          <i style="background:var(--s4)"></i>4
+          <i style="background:var(--s5)"></i>5 strong
+          &nbsp;&middot;&nbsp; dots repeat the score for print and color blind readers
+        </div>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="explain">
+      <div class="wrap">
+        <p class="label"><b>05</b> Explainability</p>
+        <div class="head">
+          <h2>Can you show why it decided?</h2>
+          <p>Explainability gets harder as models grow and as access shrinks. A tree model can be audited feature by
+            feature. A closed API model can only be judged by its outputs.</p>
+        </div>
+        <div class="spectrum">
+          <div class="rail" id="rail"></div>
+          <div class="ends"><span>Transparent</span><span>Opaque</span></div>
+          <div class="tiers">
+            <div class="tier">
+              <h3>Glass box: XGBoost, LightGBM</h3>
+              <p>Every split can be inspected. SHAP's tree explainer computes exact feature contributions for each
+                prediction, which is why tree models are common in credit, insurance, and other regulated work.</p>
+              <div class="tools">feature importance &middot; SHAP TreeExplainer &middot; partial dependence</div>
+            </div>
+            <div class="tier">
+              <h3>Open weights: BERT, DistilBERT, MobileNet, EfficientNet</h3>
+              <p>The weights are public, so you can probe them. Grad-CAM heatmaps show which pixels drove an image
+                prediction, and attention or gradient methods do the same for text. They are explanations of a
+                deep network, not exact rules.</p>
+              <div class="tools">Grad-CAM &middot; attention maps &middot; integrated gradients &middot; LIME</div>
+            </div>
+            <div class="tier">
+              <h3>Closed API: GPT-4o, Gemini 2.5 Flash</h3>
+              <p>Weights and training data are not released. Users get the output and whatever reasoning the
+                model writes out, which may not match how it actually reached the answer. Trust comes from
+                evaluation and human review.</p>
+              <div class="tools">output evaluation &middot; red teaming &middot; human in the loop</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recs">
+      <div class="wrap">
+        <p class="label"><b>06</b> Recommendations</p>
+        <div class="head">
+          <h2>What I would pick, and when</h2>
+          <p>The matrix does not produce one winner. It produces a short list for each situation.</p>
+        </div>
+        <div class="recs" id="recList"></div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="wrap method">
+        <div>
+          <p class="label"><b>07</b> Method</p>
+          <h2 style="margin-bottom:16px">How the scores were set</h2>
+          <ol>
+            <li>Size, accuracy, and speed values come from the original papers, model cards, and official docs listed here, or from my own CPU benchmark.</li>
+            <li>Accuracy scores compare models within their own domain, because ImageNet top-1, GLUE, GPQA, and AUC are not on the same scale.</li>
+            <li>Speed for open models uses my measured latency. Hosted LLM speed uses Artificial Analysis output speed and time to first token.</li>
+            <li>Explainability, integration, and cost scores are my judgment, based on whether weights are open, which explanation tools exist, and published API prices.</li>
+            <li>The benchmark used randomly initialized weights because downloads were blocked in my environment. Latency depends on the architecture, not the weight values, so timings carry over to the pretrained versions.</li>
+            <li>Frontier LLMs change every few months. GPT-4o and Gemini 2.5 Flash were chosen because their figures are well documented. Newer releases follow the same pattern.</li>
+          </ol>
+        </div>
+        <div class="sources">
+          <p class="label"><b>References</b></p>
+          <div id="refs"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Vijay Sai Kilari &middot; Applied ML Portfolio &middot; Artifact 06</span>
+      <a href="../../">Back to portfolio</a>
+    </div>
+  </footer>
+  <div class="tip" id="tip" role="tooltip"></div>
+  <script src="app.js"></script>
+</body>
+</html>

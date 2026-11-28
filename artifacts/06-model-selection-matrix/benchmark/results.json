@@ -1,0 +1,38 @@
+{
+  "cpu_threads": 2,
+  "torch": "2.15.0+cu132",
+  "MobileNetV3-Large": {
+    "params": 5483032,
+    "size_mb": 21.9,
+    "latency_ms": 12.76
+  },
+  "EfficientNet-B0": {
+    "params": 5288548,
+    "size_mb": 21.2,
+    "latency_ms": 18.22
+  },
+  "BERT-base": {
+    "params": 109482240,
+    "size_mb": 437.9,
+    "latency_ms": 105.99
+  },
+  "DistilBERT": {
+    "params": 66362880,
+    "size_mb": 265.5,
+    "latency_ms": 54.51
+  },
+  "XGBoost": {
+    "train_s": 9.2,
+    "auc": 0.9726,
+    "latency_ms": 0.25,
+    "rows_per_s": 156258,
+    "size_mb": 9.7
+  },
+  "LightGBM": {
+    "train_s": 13.3,
+    "auc": 0.9728,
+    "latency_ms": 0.77,
+    "rows_per_s": 30901,
+    "size_mb": 13.8
+  }
+}

@@ -48,6 +48,20 @@
     .about .panel li { margin-bottom: 8px; }
     .about .panel a { color: var(--sage); }
     @media (max-width: 820px) { .about { grid-template-columns: 1fr; } }
+    /* Skills section */
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .sgroup { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; border-top: 4px solid var(--sc); }
+    .sgroup h3 { margin-bottom: 14px; }
+    .sgroup ul { list-style: none; margin: 0; padding: 0; }
+    .sgroup li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-top: 1px dashed var(--line); color: var(--ink-soft); font-size: 15px; }
+    .sgroup li:first-child { border-top: 0; }
+    .sgroup .refs { display: flex; gap: 4px; flex-shrink: 0; }
+    .sgroup .refs a { font-family: var(--mono); font-size: 12px; text-decoration: none; padding: 2px 8px; border-radius: 999px; background: var(--mist); color: var(--forest); }
+    .sgroup .refs a:hover { background: var(--forest); color: var(--paper); }
+    .toolbelt { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .toolbelt strong { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--eucalyptus); margin-right: 6px; }
+    .toolbelt span { font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--forest); }
+    @media (max-width: 820px) { .skills { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -56,6 +70,7 @@
       <a class="brand" href="./">VSK<span>.</span></a>
       <nav class="topnav">
         <a href="#artifacts">Artifacts</a>
+        <a href="#skills">Skills</a>
         <a href="#about">About</a>
         <a href="https://omsairamkvs99.github.io/">Main Portfolio</a>
       </nav>
@@ -87,6 +102,18 @@
         <p>New artifacts are added as the course moves forward. Each one opens as its own page.</p>
       </div>
       <div class="grid" id="artifact-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" style="padding-top: 24px;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Skills</p>
+        <h2>What these artifacts show I can do</h2>
+        <p>Each skill links to the artifacts where I used it, so the evidence is one click away.</p>
+      </div>
+      <div class="skills" id="skill-grid"></div>
+      <div class="toolbelt" id="toolbelt"><strong>Tools</strong></div>
     </div>
   </section>
 
@@ -127,6 +154,7 @@
   </footer>
 
   <script src="assets/js/artifacts.js"></script>
+  <script src="assets/js/skills.js"></script>
   <script>
     (function () {
       var grid = document.getElementById("artifact-grid");
@@ -149,6 +177,26 @@
         grid.appendChild(card);
       });
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      var links = {};
+      ARTIFACTS.forEach(function (a) { links[a.number] = a; });
+      var sgrid = document.getElementById("skill-grid");
+      SKILLS.forEach(function (g) {
+        var box = document.createElement("article");
+        box.className = "sgroup";
+        box.style.setProperty("--sc", g.color);
+        box.innerHTML = "<h3>" + g.group + "</h3><ul>" + g.items.map(function (it) {
+          var refs = it.shown.filter(function (n) { return links[n]; }).map(function (n) {
+            var a = links[n], ext = /^https?:\/\//i.test(a.link);
+            return '<a href="' + a.link + '" title="Artifact ' + n + ": " + a.title.replace(/"/g, "&quot;") + '"' +
+              (ext ? ' target="_blank" rel="noopener"' : "") + ">" + n + "</a>";
+          }).join("");
+          return "<li><span>" + it.name + '</span><span class="refs">' + refs + "</span></li>";
+        }).join("") + "</ul>";
+        sgrid.appendChild(box);
+      });
+      var belt = document.getElementById("toolbelt");
+      SKILL_TOOLS.forEach(function (t) { var s = document.createElement("span"); s.textContent = t; belt.appendChild(s); });
     })();
   </script>
 </body>

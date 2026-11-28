@@ -59,5 +59,16 @@ const ARTIFACTS = [
     tools: ["Python", "PyTorch", "torchvision", "Streamlit"],
     link: "https://pneumonia-xray-demo-aiml-residency-iwu.streamlit.app/",
     status: "live"
+  },
+  {
+    number: "06",
+    week: "Week 5",
+    category: "Model Selection",
+    title: "Pretrained Model Selection Matrix: Size, Accuracy, and Speed",
+    summary:
+      "An interactive decision matrix that compares eight pretrained models across NLP and generative AI, computer vision, and tabular data, with my own CPU latency benchmark, weighted scenario presets, and an explainability spectrum.",
+    tools: ["HTML", "CSS", "JavaScript", "PyTorch", "XGBoost", "LightGBM"],
+    link: "artifacts/06-model-selection-matrix/",
+    status: "live"
   }
 ];
